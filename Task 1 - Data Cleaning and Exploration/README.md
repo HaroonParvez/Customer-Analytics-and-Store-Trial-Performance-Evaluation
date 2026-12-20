@@ -1,36 +1,16 @@
-# Task 1: Data Cleaning and Exploration
 
-This task focuses on preparing the raw retail transaction dataset for further analysis through comprehensive data cleaning and exploratory data analysis (EDA). The objective is to ensure the dataset is accurate, consistent, and well-understood to support meaningful insights in subsequent tasks.
+### Task 1 — Data Preparation & Customer Analytics
 
-### Data Cleaning
+Cleaned, transformed and integrated 264,836 transaction records with 72,637 customer records to establish a structured dataset for customer and product-level analysis.
 
-- **Handling Missing Values:**  
-  Missing or null entries across critical variables such as sales amounts, transaction dates, and customer IDs were identified. Depending on context, missing data was either imputed, removed, or flagged to maintain dataset integrity.
+Key analytical steps included:
 
-- **Data Type Corrections:**  
-  Columns such as transaction dates were converted to proper datetime formats, and numerical fields like sales and transaction counts were ensured to have the correct data types for accurate computations.
+- Validating data completeness and standardising transaction date formats.
+- Identifying and removing 540 potential outlier records, including 2 records with unusually high purchase quantities and 538 records exceeding the selected sales value threshold.
+- Engineering product brand and pack size features from unstructured product descriptions.
+- Integrating transaction and customer datasets using loyalty card identifiers.
+- Validating the merged dataset for missing values.
+- Aggregating revenue across customer segments, brands and pack sizes.
+- Investigating monthly sales trends and seasonal purchasing behaviour.
 
-- **Removing Duplicates and Erroneous Entries:**  
-  Duplicate transactions and anomalous data points (e.g., negative sales or impossible transaction counts) were detected and removed to prevent skewed analysis.
-
-- **Standardization:**  
-  Consistent formatting was applied across categorical variables like store numbers and customer loyalty IDs.
-
-### Exploratory Data Analysis (EDA)
-
-- **Summary Statistics:**  
-  Descriptive statistics (mean, median, range) were generated for key metrics including total sales, transaction counts, and unique customer numbers.
-
-- **Distribution Analysis:**  
-  Visualizations of sales and transaction distributions helped identify trends, outliers, and skewness in the data.
-
-- **Temporal Analysis:**  
-  Time-based patterns in sales and customer activity were investigated to understand seasonality and peak periods.
-
-- **Feature Relationships:**  
-  Correlations and relationships between variables (e.g., sales vs. transactions, customers vs. transactions) were explored to inform the focus of later analyses.
-
-### Outcome
-
-The data cleaning and exploration task established a solid foundation for reliable analysis, reducing the risk of misleading conclusions and providing clear insights into the retail environment.
-
+The resulting dataset contained 264,296 transaction records with no missing values, providing a structured foundation for subsequent customer segmentation and commercial analysis.
