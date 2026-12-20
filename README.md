@@ -31,7 +31,7 @@ The project utilises retail transaction and customer loyalty datasets covering a
 | Raw transaction records | 264,836 |
 | Customer records | 72,637 |
 | Cleaned transaction records | 264,296 |
-| Data retention rate | 99.80% |
+| Potential outlier records removed | 540 |
 | Customer lifestage categories | 7 |
 | Customer spending classifications | 3 |
 | Trial stores evaluated | 3 |
