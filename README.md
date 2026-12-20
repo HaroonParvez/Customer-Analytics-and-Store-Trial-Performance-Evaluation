@@ -3,219 +3,339 @@
 
 ## Project Overview
 
-An end-to-end retail analytics project investigating customer purchasing behaviour, category sales performance and the effectiveness of an in-store merchandising trial.
+An end-to-end retail analytics project investigating customer purchasing behaviour, category revenue drivers and the effectiveness of an in-store merchandising trial.
 
-Completed as part of the **Quantium Data Analytics Job Simulation on Forage**, this project applies Python-based data analysis to a commercial retail scenario, translating transaction-level data into actionable recommendations for a Category Manager.
+Completed as part of the **Quantium Data Analytics Job Simulation on Forage**, the project addresses two commercial objectives: understanding the factors driving sales within the chips category and evaluating whether changes to store layouts could improve retail performance.
 
-The analysis combines customer segmentation, exploratory data analysis, correlation-based store matching and comparative performance evaluation to identify revenue drivers and inform merchandising, promotional and store layout strategies.
+Using Python, customer segmentation, correlation analysis and comparative performance benchmarking, the project translates transaction-level data into commercial insights and recommendations for a Category Manager.
 
 ---
 
 ## Business Objectives
 
 - Identify the customer segments contributing most significantly to category revenue.
-- Understand purchasing behaviour across customer demographics, spending classifications and product pack sizes.
-- Investigate seasonal sales patterns to identify promotional opportunities.
-- Evaluate the performance of an in-store merchandising trial across three retail locations.
-- Determine whether differences in sales performance are associated with customer numbers or purchasing frequency.
-- Deliver evidence-based commercial recommendations to support future retail strategy.
+- Investigate purchasing behaviour across customer demographics, spending classifications, brands and product pack sizes.
+- Identify opportunities for targeted promotions and product placement.
+- Select comparable control stores to evaluate a three-month merchandising trial.
+- Investigate whether differences in store revenue are associated with customer numbers or purchasing frequency.
+- Provide evidence-based recommendations to inform future merchandising and promotional strategies.
 
 ---
 
 ## Dataset Overview
 
-The project utilises retail transaction and customer loyalty datasets covering a 12-month period from July 2018 to June 2019.
+The analysis uses retail transaction and customer loyalty data covering July 2018 to June 2019.
 
-| Metric | Value |
+| Dataset Metric | Value |
 |---|---:|
 | Raw transaction records | 264,836 |
 | Customer records | 72,637 |
-| Cleaned transaction records | 264,296 |
 | Potential outlier records removed | 540 |
+| Cleaned transaction records | 264,296 |
 | Customer lifestage categories | 7 |
 | Customer spending classifications | 3 |
 | Trial stores evaluated | 3 |
 | Trial duration | 3 months |
 
-The datasets contain transaction dates, store identifiers, customer loyalty identifiers, product information, quantities purchased, sales revenue and customer demographic classifications.
+The datasets contain transaction dates, store identifiers, customer loyalty identifiers, product descriptions, purchase quantities, sales revenue and customer demographic classifications.
 
 ---
 
-## Tools & Technical Skills
+## Tools & Analytical Techniques
 
-| Tool | Application |
-|---|---|
-| Python | Data processing and analytical implementation |
-| Pandas | Data cleaning, transformation, merging and aggregation |
-| NumPy | Numerical analysis |
-| Matplotlib | Data visualisation and performance comparisons |
-| Seaborn | Exploratory analysis and customer segmentation visualisations |
-| Jupyter Notebook | Analytical development and documentation |
-| PowerPoint | Stakeholder reporting and commercial recommendations |
+### Technologies
+
+- **Python:** Data preparation and analytical implementation.
+- **Pandas:** Data cleaning, transformation, merging and aggregation.
+- **NumPy:** Numerical analysis.
+- **Matplotlib & Seaborn:** Exploratory analysis and data visualisation.
+- **Jupyter Notebook:** Analytical development and documentation.
+- **PowerPoint:** Stakeholder reporting and presentation of commercial recommendations.
 
 ### Analytical Techniques
 
 - Data cleaning and validation
 - Feature engineering
-- Exploratory data analysis (EDA)
+- Exploratory data analysis
 - Customer segmentation
+- Product and category performance analysis
 - Time-series sales analysis
 - Pearson correlation analysis
 - Trial and control store benchmarking
 - Revenue driver analysis
-- Business reporting and data storytelling
+- Commercial reporting and data storytelling
 
 ---
 
-## Project Methodology
+## Task 1 — Data Preparation & Customer Analytics
 
-### Task 1 — Data Preparation & Customer Analytics
+### Data Preparation
 
-Prepared and integrated 264,836 transaction records with 72,637 customer records to establish a structured dataset for customer and product-level analysis.
+Cleaned, transformed and integrated 264,836 transaction records with 72,637 customer records to establish a structured dataset for customer and product-level analysis.
 
-Key analytical steps included:
+Key data preparation steps included:
 
-- Validating data completeness and correcting date formats.
-- Deriving product brand and pack size features from product descriptions.
-- Investigating and filtering extreme purchase quantities and transaction values.
-- Merging transaction and customer datasets using loyalty card identifiers.
-- Aggregating revenue across customer segments, brands and pack sizes.
-- Investigating monthly sales trends and seasonal purchasing behaviour.
+- Validating dataset completeness and checking for missing values.
+- Converting Excel serial dates into datetime format.
+- Identifying and removing 2 records with purchase quantities exceeding five units.
+- Identifying and removing 538 additional records exceeding the selected sales value threshold of $15.
+- Extracting brand names and product pack sizes from unstructured product descriptions.
+- Integrating transaction and customer datasets using loyalty card identifiers.
+- Validating the merged dataset for missing values.
 
-Following cleaning, 264,296 transaction records were retained, representing 99.80% of the original transaction dataset, with no missing values identified in the merged dataset.
+The resulting dataset contained 264,296 transaction records with no missing values across the 12 available variables.
 
-### Task 2 — Store Trial Performance Evaluation
+### Exploratory Data Analysis
 
-Evaluated a three-month in-store merchandising trial conducted between February and April 2019 across stores 77, 86 and 88.
+The cleaned dataset was used to investigate:
 
-Pearson correlation was applied to aggregated store performance metrics to identify potential control stores for comparative analysis.
-
-The evaluation focused on four key performance indicators:
-
-- Total sales revenue
-- Number of unique purchasing customers
-- Transaction record volume
-- Average transaction records per customer
-
-Trial-period performance was compared against the selected control stores to investigate differences in revenue and purchasing behaviour.
-
-### Task 3 — Stakeholder Reporting
-
-Consolidated the analytical findings into a business-focused presentation designed for a Category Manager.
-
-The presentation translated customer segmentation and store performance findings into recommendations concerning product placement, promotional targeting, seasonal demand and future merchandising trials.
+- Monthly category sales and seasonal demand patterns.
+- Revenue distribution across product brands.
+- Revenue and unit sales across different pack sizes.
+- Customer spending across lifestage and spending classifications.
+- Potential opportunities for targeted promotions and merchandising.
 
 ---
 
-## Key Findings
+## Task 2 — Retail Strategy & Trial Performance Evaluation
+
+### Business Context
+
+A three-month merchandising trial was conducted between February and April 2019 across three retail stores: 77, 86 and 88.
+
+The objective was to investigate whether changes to store layouts were associated with improved sales performance and changes in customer purchasing behaviour.
+
+### Control Store Selection
+
+Store-level performance metrics were aggregated and Pearson correlation was applied to identify comparable control stores.
+
+The matching process considered four performance indicators:
+
+- Total sales revenue.
+- Number of unique purchasing customers.
+- Total transaction record volume.
+- Average transaction records per customer.
+
+The following control stores were selected:
+
+| Trial Store | Selected Control Store |
+|---|---|
+| 77 | 163 |
+| 86 | 101 |
+| 88 | 237 |
+
+The selected store pairs were subsequently compared over the three-month trial period.
+
+### Performance Evaluation
+
+Trial-period revenue, customer counts and purchasing activity were calculated for each trial and control store.
+
+Percentage differences were calculated relative to the corresponding control store, allowing the analysis to investigate not only differences in sales performance but also the customer behaviour associated with those differences.
+
+---
+
+## Results, Key Findings & Commercial Recommendations
 
 ### 1. Customer Segmentation & Revenue Drivers
 
-Three customer segments emerged as leading contributors to category revenue:
+The customer segmentation analysis identified three leading contributors to total category revenue:
 
 - Budget Older Families
 - Mainstream Young Singles/Couples
 - Mainstream Retirees
 
-The analysis identified these segments as priority audiences for further investigation and targeted promotional strategies.
+New Families contributed comparatively lower total sales across spending classifications.
 
-The findings also highlighted the importance of distinguishing total segment revenue from individual customer spending behaviour, as larger customer populations can contribute substantial revenue without necessarily exhibiting higher spending per customer.
+The findings highlight the importance of distinguishing between total segment revenue and individual customer spending behaviour. A customer segment may generate substantial revenue because of its population size rather than higher spending per customer.
 
-### 2. Product Pack Size Preferences
+**Commercial Recommendations:**
 
-The analysis identified larger pack sizes as an important area of category demand.
+- Prioritise the leading revenue-generating customer segments when developing promotional campaigns.
+- Evaluate customer counts, average spending and purchasing frequency to distinguish large customer segments from high-value individual customers.
+- Investigate the relatively low revenue contribution of New Families before allocating additional promotional resources to this segment.
 
-The customer analysis suggested potential merchandising opportunities across two groups:
+### 2. Product Pack Size & Purchasing Behaviour
 
-- Larger packs of 150g and above for budget-conscious older families.
-- Mid-sized packs of approximately 110–170g for mainstream middle-aged singles and couples.
+The product analysis investigated sales revenue and quantities purchased across different pack sizes.
 
-These findings provide a basis for testing more targeted product placement and promotional strategies rather than applying uniform promotions across all customer segments.
+The customer analysis and final presentation identified potential opportunities involving:
 
-### 3. Seasonal Sales Performance
+| Customer Segment | Proposed Pack Size Focus |
+|---|---|
+| Budget Older Families | Larger packs of 150g and above |
+| Mainstream Midage Singles/Couples | Mid-sized packs of 110–170g |
+
+These patterns suggest opportunities to differentiate promotional strategies according to customer purchasing preferences rather than applying uniform promotions across all customer groups.
+
+Further customer-by-pack-size analysis would be required to validate these segment-specific preferences.
+
+**Commercial Recommendations:**
+
+- Test larger-pack promotions targeted towards budget-conscious families.
+- Investigate mid-sized pack promotions for mainstream middle-aged customers.
+- Evaluate promotional performance using sales revenue, units sold and customer participation.
+- Use customer purchasing behaviour to inform product placement and assortment decisions.
+
+### 3. Seasonal Category Performance
 
 Category sales remained relatively stable throughout the year, with a noticeable increase in demand leading up to Christmas.
 
-This presents an opportunity to align promotional campaigns, product availability and merchandising decisions with periods of elevated seasonal demand.
+This indicates that the category maintains year-round demand while presenting additional promotional opportunities during seasonal peaks.
 
-### 4. Trial Store Performance
+**Commercial Recommendations:**
 
-The following results compare aggregate performance between trial stores and their selected control stores during February–April 2019.
+- Align promotional campaigns and product availability with periods of elevated seasonal demand.
+- Use historical sales patterns to support Christmas demand planning.
+- Monitor promotional performance against historical sales benchmarks to evaluate effectiveness.
 
-| Trial Store | Control Store | Trial Sales | Control Sales | Sales Difference |
+### 4. Trial Store Sales Performance
+
+Aggregate sales performance was compared between each trial store and its selected control store during February–April 2019.
+
+| Trial Store | Control Store | Trial Revenue | Control Revenue | Revenue Difference |
 |---|---|---:|---:|---:|
 | 77 | 163 | $777.00 | $649.10 | +19.70% |
 | 86 | 101 | $2,788.20 | $2,325.20 | +19.91% |
 | 88 | 237 | $4,286.80 | $3,817.60 | +12.29% |
 
-All three trial stores recorded higher aggregate sales than their selected control stores during the trial period.
+All three trial stores generated higher aggregate revenue than their respective control stores during the trial period.
 
-However, differences in aggregate revenue alone do not establish that the merchandising intervention caused the observed performance differences.
+However, these differences alone do not establish that the merchandising intervention caused the higher revenue. Pre-trial performance differences and other external factors must also be considered.
 
-### 5. Drivers of Store Performance
+The analysis therefore investigates customer behaviour alongside aggregate revenue to better understand the performance of each trial location.
 
-| Trial Store | Customer Count Difference | Average Transaction Records per Customer Difference |
-|---|---:|---:|
-| 77 | +12.73% | +5.03% |
-| 86 | +16.85% | +4.86% |
-| 88 | -0.38% | +13.46% |
+### 5. Customer Behaviour & Store Performance Drivers
 
-The comparative analysis revealed different purchasing behaviour across trial locations:
+The following table summarises differences in customer counts and average transaction records per customer during the trial period.
 
-**Store 77 — Customer Volume**
+| Trial Store | Control Store | Trial Customers | Control Customers | Customer Difference | Purchasing Activity Difference |
+|---|---|---:|---:|---:|---:|
+| 77 | 163 | 124 | 110 | +12.73% | +5.03% |
+| 86 | 101 | 215 | 184 | +16.85% | +4.86% |
+| 88 | 237 | 261 | 262 | -0.38% | +13.46% |
 
-Sales were 19.70% higher than the selected control store, alongside a 12.73% higher customer count. Differences in customer volume appear to be an important contributor to the observed sales performance.
+Purchasing activity is measured using average transaction records per customer.
 
-**Store 86 — Further Investigation**
+#### Store 77 — Customer Volume
 
-Although aggregate sales were 19.91% higher than the selected control store, further baseline-adjusted analysis is required to determine whether this reflects the intervention or underlying differences between the stores.
+- Revenue was 19.70% higher than the selected control store.
+- Unique customer numbers were 12.73% higher.
+- Average transaction records per customer were 5.03% higher.
 
-**Store 88 — Purchasing Activity**
+The results suggest that higher customer volume was an important contributor to the observed revenue difference, alongside a smaller difference in purchasing activity per customer.
 
-Sales were 12.29% higher despite a marginally lower customer count of 0.38%. Average transaction records per customer were 13.46% higher, suggesting that purchasing activity rather than customer volume may explain part of the observed revenue difference.
+**Commercial Recommendations:**
 
-These results demonstrate the importance of evaluating the underlying components of revenue rather than relying exclusively on aggregate sales comparisons.
+- Investigate whether the merchandising layout improved product visibility and attracted more purchasing customers.
+- Monitor unique customer counts and category sales in subsequent trials.
+- Consider testing the same layout in stores with similar customer profiles.
+
+#### Store 86 — Further Investigation Required
+
+- Revenue was 19.91% higher than the selected control store.
+- Unique customer numbers were 16.85% higher.
+- Average transaction records per customer were 4.86% higher.
+
+Despite these positive aggregate differences, the original project presentation identified Store 86 as requiring further investigation due to the absence of a clearly established trial effect.
+
+The aggregate results do not independently establish whether the intervention improved performance or whether the differences reflect existing characteristics of the stores.
+
+**Commercial Recommendations:**
+
+- Confirm whether the merchandising trial was implemented consistently at Store 86.
+- Investigate differences in historical sales, customer activity and store characteristics.
+- Compare pre-trial and trial-period performance before determining whether the intervention was effective.
+- Avoid making rollout decisions based solely on aggregate revenue differences.
+
+#### Store 88 — Purchasing Activity
+
+- Revenue was 12.29% higher than the selected control store.
+- Unique customer numbers were 0.38% lower.
+- Average transaction records per customer were 13.46% higher.
+
+Unlike Store 77, the higher revenue at Store 88 was not accompanied by a larger customer base.
+
+Instead, the results suggest that greater purchasing activity among existing customers was an important contributor to the observed revenue difference.
+
+**Commercial Recommendations:**
+
+- Investigate whether the merchandising layout encouraged additional purchases from existing customers.
+- Monitor purchase frequency, units purchased and average transaction value in subsequent trials.
+- Test similar merchandising strategies in stores where increasing customer spending is a commercial priority.
+
+### 6. Implications for Future Merchandising Trials
+
+The analysis highlights that differences in store revenue can be associated with different underlying customer behaviours.
+
+| Store | Observed Performance Driver | Commercial Focus |
+|---|---|---|
+| 77 | Higher customer volume | Customer reach and product visibility |
+| 86 | Higher aggregate revenue, but trial effect unconfirmed | Trial implementation and further validation |
+| 88 | Higher purchasing activity per customer | Customer engagement and repeat purchasing |
+
+These findings suggest that merchandising strategies should be evaluated using multiple performance indicators rather than total sales alone.
+
+**Commercial Recommendations:**
+
+- Establish a consistent set of KPIs covering revenue, customer numbers, purchase frequency and average transaction value.
+- Select control stores using historical performance before the intervention begins.
+- Adjust for existing differences between trial and control stores.
+- Validate observed performance differences statistically before recommending a wider rollout.
+- Expand successful merchandising strategies gradually, monitoring performance across different store and customer profiles.
 
 ---
 
-## Commercial Recommendations
+## Task 3 — Stakeholder Reporting
 
-| Recommendation | Analytical Rationale | Intended Business Impact |
-|---|---|---|
-| Prioritise high-revenue customer segments | Budget older families, mainstream young singles/couples and mainstream retirees were leading revenue contributors | Improve promotional relevance and marketing efficiency |
-| Test targeted pack size promotions | Potential differences in pack size preferences across customer demographics | Improve product visibility and promotional effectiveness |
-| Align merchandising with seasonal demand | Sales increased in the period leading up to Christmas | Capture seasonal revenue opportunities and support stock planning |
-| Tailor merchandising strategies by store | Customer volume and purchasing activity differed across trial locations | Improve the effectiveness of location-specific retail strategies |
-| Conduct further controlled trials | Aggregate sales differences require baseline adjustment and statistical validation | Reduce uncertainty and support evidence-based rollout decisions |
+The final stage consolidated the customer analytics and trial performance findings into a commercial presentation designed for a Category Manager.
+
+The presentation covered:
+
+- Executive summary of key analytical findings.
+- Category revenue and seasonal sales performance.
+- Customer demographics and purchasing behaviour.
+- Control store selection and trial evaluation.
+- Differences in store-level performance drivers.
+- Recommendations for promotional targeting and future merchandising trials.
+
+The objective was to communicate complex analytical findings clearly to non-technical stakeholders and support evidence-based commercial decisions.
 
 ---
 
 ## Business Value
 
-This project demonstrates how retail transaction data can support commercial decision-making beyond descriptive sales reporting.
+The project demonstrates how customer and transaction-level data can be used to investigate commercial performance and support retail decision-making.
 
-By combining customer segmentation with store-level performance evaluation, the analysis identifies opportunities to:
+| Business Area | Analytical Contribution |
+|---|---|
+| Customer Targeting | Identified leading revenue-generating customer segments |
+| Product Assortment | Investigated product and pack size performance |
+| Promotional Planning | Identified customer-specific and seasonal promotional opportunities |
+| Retail Experimentation | Evaluated three trial stores against selected control stores |
+| Performance Monitoring | Investigated customer volume and purchasing activity as revenue drivers |
+| Merchandising Strategy | Developed recommendations for future trials and potential rollout decisions |
 
-- Improve customer targeting and promotional relevance.
-- Align product assortment with purchasing behaviour.
-- Support seasonal demand and inventory planning.
-- Understand the underlying drivers of store revenue.
-- Evaluate merchandising initiatives before wider implementation.
-
-The project provides a framework for translating large-scale transaction data into commercially relevant insights and measurable business hypotheses.
+The analysis moves beyond descriptive sales reporting by investigating the customer behaviours associated with revenue performance and identifying measurable opportunities for further commercial testing.
 
 ---
 
-## Analytical Limitations
+## Analytical Limitations & Future Improvements
 
-- Trial-period percentage differences represent comparisons against selected control stores, rather than confirmed incremental revenue attributable to the intervention.
-- Control store matching uses correlation across aggregated performance metrics. Matching based exclusively on pre-trial monthly performance would provide a more robust comparison.
-- Formal hypothesis testing and confidence intervals would be required to establish statistical significance.
-- Transaction frequency is approximated using transaction record counts rather than distinct transaction identifiers.
-- Customer-specific pack size preferences require further cross-segment validation.
-- Extreme transaction values were excluded during cleaning; alternative thresholds could be investigated through sensitivity analysis.
+- **Control store selection:** The matching procedure uses aggregated store metrics across the available dataset rather than exclusively pre-trial performance. Future analysis should match stores using historical monthly sales and customer activity.
 
-These limitations provide opportunities to strengthen the methodology in future iterations.
+- **Correlation methodology:** Pearson correlation was calculated across aggregate metrics with different units and magnitudes. Matching comparable historical time series would provide a more reliable measure of store similarity.
+
+- **Statistical significance:** Formal hypothesis testing and confidence intervals were not calculated. Observed revenue differences should therefore not be interpreted as statistically significant trial effects.
+
+- **Causal attribution:** Aggregate trial-period comparisons do not isolate the impact of the merchandising intervention from existing differences between stores.
+
+- **Purchasing frequency:** Transaction record counts were used as a proxy for purchasing activity. Future analysis should use distinct transaction identifiers to measure actual purchase frequency.
+
+- **Outlier treatment:** Records exceeding selected quantity and sales thresholds were removed. Sensitivity analysis would help establish whether alternative thresholds materially affect the findings.
+
+- **Customer segmentation:** Further analysis of spending per customer, segment size and pack size preferences would strengthen customer-specific promotional recommendations.
+
+A future iteration could incorporate baseline-adjusted comparisons, difference-in-differences analysis and statistical testing to establish a more robust estimate of merchandising trial effectiveness.
 
 ---
 
@@ -224,8 +344,8 @@ These limitations provide opportunities to strengthen the methodology in future 
 | Task | Description |
 |---|---|
 | [Task 1 — Data Cleaning and Exploration](Task%201%20-%20Data%20Cleaning%20and%20Exploration) | Data preparation, feature engineering, customer segmentation and exploratory analysis |
-| [Task 2 — Retail Strategy and Analytics](Task%202%20-%20Retail%20Strategy%20and%20Analytics) | Control store selection, KPI benchmarking and trial performance evaluation |
-| [Task 3 — Retail Analytics Presentation](Task%203%20-%20Retail%20Analytics%20Presentation) | Executive reporting, visualisations and commercial recommendations |
+| [Task 2 — Retail Strategy and Analytics](Task%202%20-%20Retail%20Strategy%20and%20Analytics) | Control store selection, performance benchmarking and trial evaluation |
+| [Task 3 — Retail Analytics Presentation](Task%203%20-%20Retail%20Analytics%20Presentation) | Executive reporting, commercial insights and strategic recommendations |
 
 Each task contains its own supporting documentation and analytical deliverables.
 
@@ -233,6 +353,6 @@ Each task contains its own supporting documentation and analytical deliverables.
 
 ## Project Context
 
-Completed independently as part of the Quantium Data Analytics Job Simulation on Forage.
+Completed as part of the **Quantium Data Analytics Job Simulation on Forage**.
 
-The project represents a simulated commercial analytics engagement. Recommendations describe potential business opportunities rather than verified outcomes from an implemented commercial strategy.
+This project represents a simulated commercial analytics engagement. The recommendations identify potential business opportunities and future actions rather than verified financial improvements resulting from an implemented commercial strategy.
